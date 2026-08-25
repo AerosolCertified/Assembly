@@ -1,0 +1,28 @@
+global _start
+
+section .data
+    a dq 1
+    b dq 2
+
+section .text
+_start:
+    mov rax, [a]
+    imul rax, [b]
+    mov rdi, rax
+    mov rax, 7
+    mov rcx, 7
+
+    zero:
+        dec rax
+        dec rcx
+        jnz zero
+
+    mov rax, 7
+    mov rcx, 53
+    
+    sessenta:
+        inc rax
+        dec rcx
+        jnz sessenta
+        
+    syscall
